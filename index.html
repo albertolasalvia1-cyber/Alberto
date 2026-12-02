@@ -36,6 +36,9 @@ header.top{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px sol
 .btn:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
 .btn.sm{min-height:42px;padding:0 18px;font-size:14px}
 .btn svg{width:20px;height:20px;flex:none}
+.btn.ghost{background:#fff;color:var(--navy);border:1.5px solid var(--navy)}
+.btn.ghost:hover{background:var(--pale)}
+.hbtns{display:flex;gap:8px;align-items:center}
 .hero{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:clamp(28px,4.5vw,64px);align-items:center}
 .hero .lead{margin-top:18px}
 .cta{margin-top:26px;display:grid;gap:8px;justify-items:start}
@@ -112,11 +115,12 @@ footer{padding:22px max(5vw,18px) 90px;border-top:1px solid var(--line);font-siz
 .sticky{position:fixed;left:0;right:0;bottom:0;z-index:6;display:none;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));background:#fff;border-top:1px solid var(--line);box-shadow:0 -6px 18px rgba(0,0,0,.08)}
 .sticky .btn{width:100%}
 @media(max-width:880px){.hero,.two,.final .in{grid-template-columns:minmax(0,1fr)}.cards,.steps,.faq{grid-template-columns:minmax(0,1fr)}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.kpi:nth-child(3){border-left:0}.kpi:nth-child(n+3){border-top:1px solid var(--line)}.photo{aspect-ratio:4/3.4}}
-@media(max-width:600px){header.top .btn{display:none}.sticky{display:block}.facts{grid-template-columns:minmax(0,1fr)}.cmp .r{grid-template-columns:6.8em minmax(0,1fr) auto;gap:10px}.cmp .v{font-size:19px}.word{font-size:12px}}
+@media(max-width:600px){header.top .btn:not(.ghost){display:none}header.top .btn.ghost{min-height:38px;padding:0 14px;font-size:13px}.sticky{display:block}.facts{grid-template-columns:minmax(0,1fr)}.cmp .r{grid-template-columns:6.8em minmax(0,1fr) auto;gap:10px}.cmp .v{font-size:19px}.word{font-size:12px}}
 @media print{
   @page{size:210mm 1330mm;margin:0}
   header.top{position:static}
   header.top .btn,.sticky,.cta{display:none}
+  .band .btn.ghost{display:none}
   body{font-size:12.5px}
   .band,header.top,footer{padding-left:12mm;padding-right:12mm}
   .band{padding-top:12mm;padding-bottom:12mm}
@@ -132,8 +136,8 @@ footer{padding:22px max(5vw,18px) 90px;border-top:1px solid var(--line);font-siz
 </head>
 <body>
 <header class="top">
-  <div class="brand"><span class="mono">S<b>.</b></span><span class="word">SPAZIO SOCIAL</span></div>
-  <a class="btn sm" href="https://wa.me/393921121397?text=Ciao%20Alberto%2C%20ho%20visto%20il%20caso%20studio%20della%20Pescheria%20dalla%20Ciosota%20e%20vorrei%20fissare%20una%20chiamata%20di%2015%20minuti.">Prenota 15 minuti</a>
+  <a class="brand" href="https://spaziosociall.com/" style="text-decoration:none"><span class="mono">S<b>.</b></span><span class="word">SPAZIO SOCIAL</span></a>
+  <div class="hbtns"><a class="btn sm ghost" href="https://spaziosociall.com/">Vai al sito</a><a class="btn sm" href="https://wa.me/393921121397?text=Ciao%20Alberto%2C%20ho%20visto%20il%20caso%20studio%20della%20Pescheria%20dalla%20Ciosota%20e%20vorrei%20fissare%20una%20chiamata%20di%2015%20minuti.">Prenota 15 minuti</a></div>
 </header>
 
 <section class="band">
@@ -241,6 +245,7 @@ footer{padding:22px max(5vw,18px) 90px;border-top:1px solid var(--line);font-siz
       <div class="step"><h3>Video in sede, ogni mese</h3><p>Veniamo noi a girare, montiamo e pubblichiamo su Facebook, Instagram e TikTok. Voi pensate al locale.</p></div>
     </div>
     <p class="extra">Se serve, curiamo anche sito web, scheda Google e campagne pubblicitarie su Meta e Google.</p>
+    <p style="margin-top:18px"><a class="btn ghost" href="https://spaziosociall.com/">Scopri tutti i servizi sul nostro sito →</a></p>
   </div>
 </section>
 
@@ -266,6 +271,7 @@ footer{padding:22px max(5vw,18px) 90px;border-top:1px solid var(--line);font-siz
     </div>
     <div class="box">
       <a class="btn" href="https://wa.me/393921121397?text=Ciao%20Alberto%2C%20ho%20visto%20il%20caso%20studio%20della%20Pescheria%20dalla%20Ciosota%20e%20vorrei%20fissare%20una%20chiamata%20di%2015%20minuti.">Prenota 15 minuti su WhatsApp</a>
+      <a class="btn ghost" href="https://spaziosociall.com/">Scopri Spazio Social sul sito</a>
       <p>Oppure chiamate il 392 112 1397 · info@spaziosociall.com</p>
       <p>Alberto · Spazio Social · Instagram @spaziosocial_</p>
     </div>
@@ -273,7 +279,7 @@ footer{padding:22px max(5vw,18px) 90px;border-top:1px solid var(--line);font-siz
 </section>
 
 <footer>
-  <span>Spazio Social · Social media, video e pubblicità per attività di Padova e provincia</span>
+  <span><a href="https://spaziosociall.com/" style="color:inherit">spaziosociall.com</a> · Social media, video e pubblicità per attività di Padova e provincia</span>
   <span>Caso studio: Pescheria dalla Ciosota, Padova</span>
 </footer>
 
