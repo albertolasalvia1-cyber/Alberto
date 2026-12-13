@@ -244,10 +244,23 @@ def panel_toggle(base, t, el):
     on = ease_out((t - el.get("scatto", el["t"] + 0.6)) / 0.25)
     ov = Image.new("RGBA", base.size, (0, 0, 0, 0))
     d = ImageDraw.Draw(ov)
-    # icona luna
     ix, iy, ir = box[0] + bh * 0.55, cy, bh * 0.24
-    d.ellipse((ix - ir, iy - ir, ix + ir, iy + ir), fill=(255, 226, 170, int(255 * a)))
-    d.ellipse((ix - ir + ir * 0.6, iy - ir - ir * 0.2, ix + ir + ir * 0.6, iy + ir - ir * 0.2), fill=(0, 0, 0, 0))
+    if el.get("icona", "luna") == "luna":
+        d.ellipse((ix - ir, iy - ir, ix + ir, iy + ir), fill=(255, 226, 170, int(255 * a)))
+        d.ellipse((ix - ir + ir * 0.6, iy - ir - ir * 0.2, ix + ir + ir * 0.6, iy + ir - ir * 0.2), fill=(0, 0, 0, 0))
+    elif el.get("icona") == "batteria":
+        bw2, bh2 = ir * 2.0, ir * 1.1
+        d.rounded_rectangle((ix - bw2 / 2, iy - bh2 / 2, ix + bw2 / 2, iy + bh2 / 2), 5,
+                            outline=(255, 226, 170, int(255 * a)), width=4)
+        d.rectangle((ix + bw2 / 2 + 2, iy - bh2 * 0.2, ix + bw2 / 2 + 7, iy + bh2 * 0.2), fill=(255, 226, 170, int(255 * a)))
+        fillw = (bw2 - 12) * ease_io((t - el["t"] - 0.3) / 1.0)
+        d.rectangle((ix - bw2 / 2 + 6, iy - bh2 / 2 + 6, ix - bw2 / 2 + 6 + fillw, iy + bh2 / 2 - 6), fill=(255, 214, 150, int(255 * a)))
+    if not el.get("interruttore", True):
+        base.paste(ov, (0, 0), ov)
+        text(base, (ix + ir * 2.2, cy - bh * 0.16), el["label"], F(SANS_B, int(bh * 0.25)), (255, 255, 255), a, anchor="lm")
+        if el.get("sub"):
+            text(base, (ix + ir * 2.2, cy + bh * 0.2), el["sub"], F(SERIF, int(bh * 0.27)), (225, 225, 230), a, anchor="lm")
+        return
     # interruttore
     sw, sh = bh * 1.05, bh * 0.56
     sx1, sy0 = box[2] - bh * 0.4, cy - sh / 2
