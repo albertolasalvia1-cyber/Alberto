@@ -32,3 +32,12 @@ Video analizzati: gamberi in pancetta (59 s), pesca ad amo vs rete (69 s), capes
 ## Difetti da correggere nei miei montaggi
 - Le lettere accentate escono minuscole e in un altro font ("PIù", "SARà", "PERCHé"): userò un font che ha À È É Ì Ò Ù maiuscole.
 - Errori di trascrizione lasciati: "ADAMO" → "AD AMO", "RETTI" → "RETI", "ANDREBBERO", "CAPASANTA", "COS" → "COSÌ". Rileggerò i sottotitoli.
+
+## Regole aggiunte da Alberto (revisione del primo video)
+- Sottotitoli con un **bordino nero sottile** attorno alle lettere (oltre all'ombra).
+- Togliere **intercalari** ("eee", "ehm") e frasi ricominciate.
+- **Suono all'inizio** sul titolo (per ora whoosh sintetico, in attesa del suono CapCut che usa lui) e piccolo pop sulle sovrimpressioni.
+- **Sovrimpressioni ogni tanto, non sempre**: quando nomina un luogo o un prodotto, foto o icona piccola a lato, nella metà bassa, senza coprire i sottotitoli. Es. "Chioggia" → foto/etichetta di Chioggia; "branzino" → foto del branzino.
+- In futuro arriveranno anche **clip del prodotto**: vanno messe in sovrimpressione durante il discorso nei punti giusti.
+- Modelli CapCut usati: titolo "TODAY IS THE DAY", sottotitoli font **Resolve** con modello "evidenzia parola" ricolorato in blu.
+- Nome corretto del negozio: **PESCHERIA DALLA CIOSOTA** (Padova, P.le Santa Croce 8).

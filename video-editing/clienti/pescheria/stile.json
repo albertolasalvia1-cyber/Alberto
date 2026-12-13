@@ -1,0 +1,17 @@
+{
+  "cliente": "Pescheria dalla Ciosota (Padova)",
+  "font_titolo": "Montserrat-Bold.ttf",
+  "font_sottotitoli": "Montserrat-ExtraBold.ttf",
+  "colore_box_titolo": "#033DC1",
+  "colore_parola_evidenziata": "#1E7BE0",
+  "durata_titolo": 3.0,
+  "dimensione_sottotitoli": 42,
+  "bordo_nero_sottotitoli": 2,
+  "altezza_sottotitoli": 0.55,
+  "silenzio_minimo": 0.5,
+  "respiro_tagli": 0.15,
+  "zoom_tagli": 1.12,
+  "effetti_sonori": true,
+  "volume_effetti": 0.55,
+  "volume_lufs": -14
+}

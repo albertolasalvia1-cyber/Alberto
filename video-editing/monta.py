@@ -22,6 +22,29 @@ TITLE_BLUE = (3, 61, 193, 255)        # #033DC1 campionato dai riferimenti
 HILITE_BLUE = (30, 123, 224, 255)     # box parola attiva
 TITLE_DUR = 3.0
 TITLE_ANIM = 0.6
+LOUDNESS, SFX_VOLUME = -14, 0.55
+
+
+def _rgba(hexcol):
+    h = hexcol.lstrip("#")
+    return tuple(int(h[i:i + 2], 16) for i in (0, 2, 4)) + (255,)
+
+
+def apply_style(path):
+    """Sovrascrive le impostazioni grafiche con quelle del file stile del cliente."""
+    global TITLE_FONT, SUB_FONT, TITLE_BLUE, HILITE_BLUE, TITLE_DUR, LOUDNESS, SFX_VOLUME
+    global SUB_SIZE, SUB_STROKE
+    st = json.load(open(path, encoding="utf-8"))
+    TITLE_FONT = os.path.join(FONTS, st.get("font_titolo", os.path.basename(TITLE_FONT)))
+    SUB_FONT = os.path.join(FONTS, st.get("font_sottotitoli", os.path.basename(SUB_FONT)))
+    TITLE_BLUE = _rgba(st.get("colore_box_titolo", "#033DC1"))
+    HILITE_BLUE = _rgba(st.get("colore_parola_evidenziata", "#1E7BE0"))
+    TITLE_DUR = st.get("durata_titolo", TITLE_DUR)
+    SUB_SIZE = st.get("dimensione_sottotitoli", SUB_SIZE)
+    SUB_STROKE = st.get("bordo_nero_sottotitoli", SUB_STROKE)
+    LOUDNESS = st.get("volume_lufs", LOUDNESS)
+    SFX_VOLUME = st.get("volume_effetti", SFX_VOLUME)
+    return st
 
 
 def run(cmd, **kw):
@@ -471,16 +494,24 @@ def main():
     ap.add_argument("--solo-trascrivi", action="store_true", help="crea il JSON delle parole ed esce")
     ap.add_argument("--titolo", default="")
     ap.add_argument("--titolo2", default="")
-    ap.add_argument("--sub-y", type=float, default=0.55)
+    ap.add_argument("--stile", help="JSON stile del cliente (font, colori, tagli, effetti)")
+    ap.add_argument("--sub-y", type=float)
     ap.add_argument("--no-cut", action="store_true")
-    ap.add_argument("--min-sil", type=float, default=0.5)
-    ap.add_argument("--pad", type=float, default=0.15)
+    ap.add_argument("--min-sil", type=float)
+    ap.add_argument("--pad", type=float)
     ap.add_argument("--taglia", default="", help="parti da togliere, es. '24.3-26.9,68.8-73.6'")
     ap.add_argument("--fine", type=float, help="taglia tutto dopo questo secondo (es. schermata CapCut)")
     ap.add_argument("--sticker", help="JSON [{t (sec del grezzo), img, label?, pos?, dur?}]")
     ap.add_argument("--no-sfx", action="store_true", help="niente whoosh/pop")
-    ap.add_argument("--zoom", type=float, default=1.12, help="punch-in sui jump cut alternati (1 = off)")
+    ap.add_argument("--zoom", type=float, help="punch-in sui jump cut alternati (1 = off)")
     a = ap.parse_args()
+    st = apply_style(a.stile) if a.stile else {}
+    # i parametri da riga di comando vincono sul file stile
+    a.sub_y = a.sub_y if a.sub_y is not None else st.get("altezza_sottotitoli", 0.55)
+    a.min_sil = a.min_sil if a.min_sil is not None else st.get("silenzio_minimo", 0.5)
+    a.pad = a.pad if a.pad is not None else st.get("respiro_tagli", 0.15)
+    a.zoom = a.zoom if a.zoom is not None else st.get("zoom_tagli", 1.12)
+    a.no_sfx = a.no_sfx or not st.get("effetti_sonori", True)
     out = a.out or os.path.splitext(a.video)[0] + "_montato.mp4"
     dur, has_audio = probe(a.video)
     if not has_audio:
@@ -530,11 +561,11 @@ def main():
               "[0:v][ov]overlay=0:0:format=auto:eof_action=pass,format=yuv420p[v]"]
         extra = []
         if a.no_sfx:
-            fc.append("[0:a]loudnorm=I=-14:TP=-1.5:LRA=11,aresample=44100[a]")
+            fc.append(f"[0:a]loudnorm=I={LOUDNESS}:TP=-1.5:LRA=11,aresample=44100[a]")
         else:
             extra = ["-i", build_sfx(tmp, total, a.titolo, stickers)]
-            fc.append("[0:a]loudnorm=I=-14:TP=-1.5:LRA=11,aresample=44100[voce]")
-            fc.append("[2:a]volume=0.55,aresample=44100,aformat=channel_layouts=stereo[fx]")
+            fc.append(f"[0:a]loudnorm=I={LOUDNESS}:TP=-1.5:LRA=11,aresample=44100[voce]")
+            fc.append(f"[2:a]volume={SFX_VOLUME},aresample=44100,aformat=channel_layouts=stereo[fx]")
             fc.append("[voce][fx]amix=inputs=2:duration=first:normalize=0,alimiter=limit=0.89[a]")
         run(["ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-f", "concat", "-safe", "0", "-i", parts,
              "-f", "concat", "-safe", "0", "-i", lst, *extra, "-filter_complex", ";".join(fc),
