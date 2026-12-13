@@ -75,6 +75,7 @@ def end_card(fin, tmp):
     small = ImageFont.truetype(os.path.join(FONTS, "CormorantGaramond-Regular.ttf"), 34)
     fdir = os.path.join(tmp, "card")
     os.makedirs(fdir)
+    logo = Image.open(fin["logo_png"]).convert("RGBA").resize((W, H)) if fin.get("logo_png") else None
     for i in range(n):
         t = i / FPS
         ease = 1 - (1 - min(t / 1.6, 1)) ** 3
@@ -83,6 +84,19 @@ def end_card(fin, tmp):
         img = Image.new("RGB", (W, H), (8, 7, 6))
         layer = Image.new("RGBA", (W, H), (0, 0, 0, 0))
         d = ImageDraw.Draw(layer)
+        if logo is not None:
+            # logo del cliente (PNG trasparente 1080x1920): appare e si assesta piano
+            s = 1.05 - 0.05 * (1 - (1 - min(t / fin["durata"], 1)) ** 2)
+            lw, lh = int(W * s), int(H * s)
+            lg = logo.resize((lw, lh), Image.LANCZOS)
+            al = lg.getchannel("A").point(lambda v: v * a1 // 255)
+            lg.putalpha(al)
+            layer.alpha_composite(lg, ((W - lw) // 2, (H - lh) // 2))
+            if fin.get("sito"):
+                tracked(d, W / 2, H * 0.82, fin["sito"], small, 6, (200, 188, 170, a2))
+            img.paste(layer, (0, 0), layer)
+            img.save(os.path.join(fdir, f"{i:04d}.png"))
+            continue
         tracked(d, W / 2, H * 0.42, fin["logo"], big, 38 + 30 * ease, (240, 232, 220, a1))
         if fin.get("sotto"):
             tracked(d, W / 2, H * 0.42 + 230, fin["sotto"], small, 9, (225, 214, 196, a2))
